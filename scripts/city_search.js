@@ -229,12 +229,24 @@ function select_city() {
     case "D1_reEntry":
         api.fn.answers({D1_reEntry:  savedData});
         api.fn.answers({D1_reEntry_ext:  savedData});
+        if (found) 
+        {
+          api.fn.answers({D1_Recoded:  savedData});      
+        }
         break;         
 
     case "D3_reEntry":
-        api.fn.answers({D3_reEntry:  savedData});      
-        api.fn.answers({D3_reEntry_ext:  savedData});
-        break;                
+      api.fn.answers({D3_reEntry:  savedData});  
+  
+      api.fn.answers({D3_reEntry_ext:  savedData});
+      
+      if (found) 
+      {
+        api.fn.answers({D2:  currentCity.Country});
+        api.fn.answers({D3:  savedData});    
+      }
+  
+      break;                
         
     case "D7":
       api.fn.answers({D7_ext:  savedData});
